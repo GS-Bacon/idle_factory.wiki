@@ -1,35 +1,34 @@
-# Script Mod Guide / Script Modガイド
+[日本語版はこちら](スクリプトMod作成)
+
+# Script Mod Guide
 
 Build external tools that communicate with the game via WebSocket.
-WebSocketでゲームと通信する外部ツールを作成。
 
 ---
 
-## Overview / 概要
+## Overview
 
 Script Mods are external programs that:
-Script Modは外部プログラムで:
 
-- Connect to the game via WebSocket / WebSocketでゲームに接続
-- Query game state (items, machines, recipes) / ゲーム状態を照会
-- Optionally modify data at runtime / 実行時にデータを変更可能
+- Connect to the game via WebSocket
+- Query game state (items, machines, recipes)
+- Optionally modify data at runtime
 
-**Use cases / ユースケース:**
-- Map viewers / マップビューア
-- Statistics dashboards / 統計ダッシュボード
-- Item databases / アイテムデータベース
-- Automation scripts / 自動化スクリプト
+**Use cases:**
+- Map viewers
+- Statistics dashboards
+- Item databases
+- Automation scripts
 
 ---
 
-## Quick Start / クイックスタート
+## Quick Start
 
-### 1. Start the game / ゲームを起動
+### 1. Start the game
 
 WebSocket server runs on `ws://127.0.0.1:9877`.
-WebSocketサーバーは `ws://127.0.0.1:9877` で動作。
 
-### 2. Connect and query / 接続して照会
+### 2. Connect and query
 
 **JavaScript (Node.js or browser):**
 
@@ -82,9 +81,9 @@ asyncio.run(main())
 
 ---
 
-## Helper Library / ヘルパーライブラリ
+## Helper Library
 
-### JavaScript async wrapper / JavaScript非同期ラッパー
+### JavaScript async wrapper
 
 ```javascript
 class GameClient {
@@ -138,7 +137,7 @@ const items = await client.call('item.list');
 
 ---
 
-## Example: Item Database / 例: アイテムデータベース
+## Example: Item Database
 
 ```javascript
 const client = new GameClient();
@@ -182,7 +181,7 @@ console.log('Smeltable:', db.byTag['smeltable']);
 
 ---
 
-## Example: Recipe Analyzer / 例: レシピ分析
+## Example: Recipe Analyzer
 
 ```javascript
 async function analyzeRecipes() {
@@ -203,7 +202,7 @@ async function analyzeRecipes() {
 
 ---
 
-## Example: Live Statistics / 例: リアルタイム統計
+## Example: Live Statistics
 
 ```javascript
 async function monitorGame() {
@@ -217,9 +216,9 @@ async function monitorGame() {
 
 ---
 
-## Best Practices / ベストプラクティス
+## Best Practices
 
-### 1. Handle disconnection / 切断を処理
+### 1. Handle disconnection
 
 ```javascript
 ws.on('close', () => {
@@ -232,7 +231,7 @@ ws.on('error', (err) => {
 });
 ```
 
-### 2. Batch requests / リクエストをバッチ処理
+### 2. Batch requests
 
 ```javascript
 // Bad: Many sequential requests
@@ -245,7 +244,7 @@ const { items } = await client.call('item.list');
 const filtered = items.filter(i => itemIds.includes(i.id));
 ```
 
-### 3. Cache data / データをキャッシュ
+### 3. Cache data
 
 ```javascript
 let cachedItems = null;
@@ -262,10 +261,9 @@ async function getItems() {
 
 ---
 
-## Available Methods / 利用可能なメソッド
+## Available Methods
 
 See [WebSocket API](WebSocket-API) for full reference.
-完全なリファレンスは[WebSocket API](WebSocket-API)を参照。
 
 | Method | Description |
 |--------|-------------|
@@ -284,27 +282,26 @@ See [WebSocket API](WebSocket-API) for full reference.
 
 ---
 
-## Debugging / デバッグ
+## Debugging
 
-### Check connection / 接続確認
+### Check connection
 
 ```bash
 # Using websocat (install: cargo install websocat)
 echo '{"jsonrpc":"2.0","id":1,"method":"game.version","params":{}}' | websocat ws://127.0.0.1:9877
 ```
 
-### Check game logs / ゲームログ確認
+### Check game logs
 
 ```
 logs/game.log
 ```
 
 WebSocket errors are logged with `[WebSocket]` prefix.
-WebSocketエラーは `[WebSocket]` プレフィックスでログ出力。
 
 ---
 
-## See Also / 関連
+## See Also
 
-- [WebSocket API](WebSocket-API) - Complete method reference / メソッドリファレンス
-- [Getting Started](Getting-Started) - Quick tutorial / クイックチュートリアル
+- [WebSocket API](WebSocket-API) - Complete method reference
+- [Getting Started](Getting-Started) - Quick tutorial

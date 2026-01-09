@@ -1,28 +1,28 @@
-# Core Mod Guide / Core Modガイド
+[日本語版はこちら](コアMod作成)
+
+# Core Mod Guide
 
 Create advanced mods using Rust compiled to WASM.
-RustをWASMにコンパイルして高度なModを作成。
 
 ---
 
-## Overview / 概要
+## Overview
 
 Core Mods are WebAssembly modules that:
-Core ModはWebAssemblyモジュールで:
 
-- Run inside the game process / ゲームプロセス内で実行
-- Access game state via host functions / ホスト関数でゲーム状態にアクセス
-- Subscribe to game events / ゲームイベントを購読
-- Modify game behavior / ゲーム動作を変更
+- Run inside the game process
+- Access game state via host functions
+- Subscribe to game events
+- Modify game behavior
 
-**Use cases / ユースケース:**
-- Custom machine logic / カスタム機械ロジック
-- Event-driven automation / イベント駆動の自動化
-- Performance-critical mods / パフォーマンス重視のMod
+**Use cases:**
+- Custom machine logic
+- Event-driven automation
+- Performance-critical mods
 
 ---
 
-## Prerequisites / 前提条件
+## Prerequisites
 
 - Rust toolchain with `wasm32-unknown-unknown` target
 - Basic understanding of Rust
@@ -34,9 +34,9 @@ rustup target add wasm32-unknown-unknown
 
 ---
 
-## Quick Start / クイックスタート
+## Quick Start
 
-### 1. Create project structure / プロジェクト構造を作成
+### 1. Create project structure
 
 ```
 mods/my_core_mod/
@@ -126,7 +126,7 @@ pub extern "C" fn on_shutdown() {
 }
 ```
 
-### 5. Build / ビルド
+### 5. Build
 
 ```bash
 cd mods/my_core_mod
@@ -137,10 +137,9 @@ mkdir -p scripts
 cp target/wasm32-unknown-unknown/release/my_core_mod.wasm scripts/main.wasm
 ```
 
-### 6. Test / テスト
+### 6. Test
 
 Launch the game. Check `logs/game.log` for:
-ゲームを起動。`logs/game.log` で確認:
 
 ```
 [CoreMod] Loading: my_core_mod
@@ -149,9 +148,9 @@ Launch the game. Check `logs/game.log` for:
 
 ---
 
-## Host Functions / ホスト関数
+## Host Functions
 
-### Logging / ログ出力
+### Logging
 
 ```rust
 extern "C" {
@@ -163,7 +162,7 @@ extern "C" {
 }
 ```
 
-### Events / イベント
+### Events
 
 ```rust
 extern "C" {
@@ -179,7 +178,7 @@ const EVENT_BLOCK_PLACED: u32 = 3;
 const EVENT_BLOCK_REMOVED: u32 = 4;
 ```
 
-### Machine Control / 機械制御
+### Machine Control
 
 ```rust
 extern "C" {
@@ -193,7 +192,7 @@ extern "C" {
 }
 ```
 
-### Inventory / インベントリ
+### Inventory
 
 ```rust
 extern "C" {
@@ -212,7 +211,7 @@ fn get_slot_contents(entity_id: u64, slot: u32) -> (u32, u32) {
 
 ---
 
-## Lifecycle / ライフサイクル
+## Lifecycle
 
 ```rust
 /// Called once when mod loads
@@ -242,10 +241,9 @@ pub extern "C" fn on_event(event_type: u32, data: u64) {
 
 ---
 
-## Example: Auto-Pause / 例: 自動一時停止
+## Example: Auto-Pause
 
 Pause machines when output is full:
-出力が満杯になったら機械を一時停止:
 
 ```rust
 static mut MONITORED_MACHINES: Vec<u64> = Vec::new();
@@ -284,9 +282,9 @@ pub extern "C" fn register_machine(entity_id: u64) {
 
 ---
 
-## Best Practices / ベストプラクティス
+## Best Practices
 
-### 1. Keep on_tick() fast / on_tick()を軽く
+### 1. Keep on_tick() fast
 
 ```rust
 // Bad: Heavy computation every tick
@@ -311,7 +309,7 @@ pub extern "C" fn on_tick() {
 }
 ```
 
-### 2. Use events instead of polling / ポーリングよりイベント
+### 2. Use events instead of polling
 
 ```rust
 // Bad: Check every tick
@@ -336,7 +334,7 @@ pub extern "C" fn on_event(event_type: u32, data: u64) {
 }
 ```
 
-### 3. Handle errors gracefully / エラーを適切に処理
+### 3. Handle errors gracefully
 
 ```rust
 fn get_machine_state_safe(entity_id: u64) -> Option<MachineState> {
@@ -352,9 +350,9 @@ fn get_machine_state_safe(entity_id: u64) -> Option<MachineState> {
 
 ---
 
-## Debugging / デバッグ
+## Debugging
 
-### Use log functions / ログ関数を使用
+### Use log functions
 
 ```rust
 fn debug_machine(entity_id: u64) {
@@ -363,30 +361,29 @@ fn debug_machine(entity_id: u64) {
 }
 ```
 
-### Check game logs / ゲームログ確認
+### Check game logs
 
 ```
 logs/game.log
 ```
 
 Core Mod output is prefixed with `[CoreMod]`.
-Core Mod出力は `[CoreMod]` プレフィックス付き。
 
 ---
 
-## Limitations / 制限
+## Limitations
 
 | Limitation | Reason |
 |------------|--------|
-| No file I/O | Security sandbox / セキュリティ |
-| No networking | Security sandbox / セキュリティ |
-| Limited memory | 16MB default / デフォルト16MB |
-| No threading | WASM single-threaded / シングルスレッド |
+| No file I/O | Security sandbox |
+| No networking | Security sandbox |
+| Limited memory | 16MB default |
+| No threading | WASM single-threaded |
 
 ---
 
-## See Also / 関連
+## See Also
 
-- [WASM Host Functions](WASM-Host-Functions) - Full function reference / 関数リファレンス
-- [Mod Structure](Mod-Structure) - mod.toml format / mod.toml形式
-- [Getting Started](Getting-Started) - Data Mod basics / Data Modの基本
+- [WASM Host Functions](WASM-Host-Functions) - Full function reference
+- [Mod Structure](Mod-Structure) - mod.toml format
+- [Getting Started](Getting-Started) - Data Mod basics
